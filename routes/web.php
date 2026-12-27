@@ -12,7 +12,7 @@ Route::inertia('/signup', 'customer/auth/signup')->name('signup');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
-    Route::inertia('user', 'customer/index')->name('userdashbord');
+    Route::inertia('user', 'customer/pages/index')->name('userdashbord');
 });
 
 require __DIR__ . '/settings.php';

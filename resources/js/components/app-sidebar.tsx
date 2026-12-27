@@ -1,9 +1,9 @@
-import { Link } from '@inertiajs/react';
-import { LayoutGrid, Settings } from 'lucide-react';
-import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
-import { NavMain } from '@/components/nav-main';
-import { NavUser } from '@/components/nav-user';
+import { Link } from "@inertiajs/react";
+import { LayoutGrid, Settings } from "lucide-react";
+import AppLogo from "@/components/app-logo";
+import { NavFooter } from "@/components/nav-footer";
+import { NavMain } from "@/components/nav-main";
+import { NavUser } from "@/components/nav-user";
 import {
     Sidebar,
     SidebarContent,
@@ -12,14 +12,19 @@ import {
     SidebarMenu,
     SidebarMenuButton,
     SidebarMenuItem,
-} from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
-import { edit as appearance } from '@/routes/appearance';
-import type { NavItem } from '@/types';
+} from "@/components/ui/sidebar";
+import { dashboard } from "@/routes";
+import { edit as appearance } from "@/routes/appearance";
+import type { NavItem } from "@/types";
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: "Dashboard",
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: "Booking",
         href: dashboard(),
         icon: LayoutGrid,
     },
@@ -27,7 +32,7 @@ const mainNavItems: NavItem[] = [
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Appearance',
+        title: "Appearances",
         href: appearance(),
         icon: Settings,
     },

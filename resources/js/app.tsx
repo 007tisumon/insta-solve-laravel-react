@@ -7,6 +7,7 @@ import AppLayout from "@/layouts/app-layout";
 import AuthLayout from "@/layouts/auth-layout";
 import SettingsLayout from "@/layouts/settings/layout";
 import FrontLayout from "@/layouts/FrontLayout";
+import CustomerLayout from "@/layouts/customer/customerLayout";
 
 const appName = import.meta.env.VITE_APP_NAME || "Laravel";
 
@@ -15,7 +16,9 @@ void createInertiaApp({
 
     layout: (name) => {
         switch (true) {
-            case name === "customer/index":
+            case name.startsWith('customer/pages/'):
+                return CustomerLayout
+            case name === "customer/pages/index":
                 return [AppLayout];
             case name === "dashboard":
                 return [AppLayout];
@@ -27,7 +30,7 @@ void createInertiaApp({
                 return [AppLayout, SettingsLayout];
 
             default:
-                return FrontLayout;
+                // return FrontLayout;
         }
     },
 

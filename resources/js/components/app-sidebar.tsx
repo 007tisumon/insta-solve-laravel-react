@@ -17,19 +17,6 @@ import { dashboard } from "@/routes";
 import { edit as appearance } from "@/routes/appearance";
 import type { NavItem } from "@/types";
 
-const mainNavItems: NavItem[] = [
-    {
-        title: "Dashboard",
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-    {
-        title: "Booking",
-        href: dashboard(),
-        icon: LayoutGrid,
-    },
-];
-
 const footerNavItems: NavItem[] = [
     {
         title: "Appearances",
@@ -38,7 +25,7 @@ const footerNavItems: NavItem[] = [
     },
 ];
 
-export function AppSidebar() {
+export function AppSidebar({ mainNavItems }: { mainNavItems: NavItem[] }) {
     return (
         <Sidebar collapsible="icon" variant="inset">
             <SidebarHeader>

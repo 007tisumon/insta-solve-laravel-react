@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import type { BreadcrumbItem } from '@/types/navigation';
+import type { BreadcrumbItem, NavItem } from '@/types/navigation';
 
 export type AppLayoutProps = {
     children: ReactNode;
     breadcrumbs?: BreadcrumbItem[];
+    mainNavItems?: NavItem[]
 };
 
 export type AppVariant = 'header' | 'sidebar';

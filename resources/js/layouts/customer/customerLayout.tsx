@@ -1,16 +1,34 @@
-import { CustomerSidebarLayout } from "@/layouts/app/customer/customer-sidebar-layout";
-import type { BreadcrumbItem } from "@/types";
+import type { BreadcrumbItem, NavItem } from "@/types";
+import { dashboard } from "@/routes";
+import { LayoutGrid} from "lucide-react";
+import { ReactNode } from "react";
+import AppSidebarLayout from "@/layouts/app/app-sidebar-layout";
+import { Menu } from "./menu";
+
+
+const breadcrumbs: NavItem[] = [
+    {
+        title: "Dashboard",
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+    {
+        title: "My Bookings",
+        href: dashboard(),
+        icon: LayoutGrid,
+    },
+
+];
 
 interface Props {
-    breadcrumbs?: BreadcrumbItem[];
-    children: React.ReactNode;
+    children: ReactNode
 }
 
-const CustomerLayout = ({ breadcrumbs = [], children }: Props) => {
+const CustomerLayout = ({ children }: Props) => {
     return (
-        <CustomerSidebarLayout breadcrumbs={breadcrumbs}>
+        <AppSidebarLayout breadcrumbs={breadcrumbs} mainNavItems={Menu}>
             {children}
-        </CustomerSidebarLayout>
+        </AppSidebarLayout>
     );
 };
 

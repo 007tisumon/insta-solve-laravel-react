@@ -18,7 +18,7 @@ const formatBdt = (amount: number) => `৳${amount.toLocaleString("en-BD")}`;
 export default function CustomerView() {
     return (
         <>
-            <div className="space-y-6 md:mx-10 mx-5 mt-7">
+            <div className="space-y-6 ">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <p className="text-sm text-slate-500">

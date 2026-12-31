@@ -27,7 +27,7 @@ interface Props {
 const CustomerLayout = ({ children }: Props) => {
     return (
         <AppSidebarLayout breadcrumbs={breadcrumbs} mainNavItems={Menu}>
-            {children}
+            <div className=" mx-3 mt-7">{children}</div>
         </AppSidebarLayout>
     );
 };
